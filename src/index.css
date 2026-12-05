@@ -1,0 +1,66 @@
+@import "tailwindcss";
+
+@theme {
+  --font-serif: "Cormorant Garamond", Georgia, "Times New Roman", serif;
+  --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+
+  --color-ivory: #FAF7F2;
+  --color-cream: #FFFCF8;
+  --color-champagne: #E8D9C5;
+  --color-blush: #F3E5DF;
+  --color-gold: #B69A68;
+  --color-espresso: #30251F;
+  --color-rose: #B77C83;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    background-color: #FAF7F2;
+    color: #30251F;
+    font-family: var(--font-sans);
+  }
+
+  h1, h2, h3, .font-editorial {
+    font-family: var(--font-serif);
+    text-wrap: balance;
+  }
+
+  button, a, input, select, textarea {
+    outline-color: #B69A68;
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Refined minimal scrollbars for carousels */
+.scrollbar-subtle::-webkit-scrollbar {
+  height: 5px;
+  width: 5px;
+}
+.scrollbar-subtle::-webkit-scrollbar-track {
+  background: #F3E5DF;
+}
+.scrollbar-subtle::-webkit-scrollbar-thumb {
+  background: #B69A68;
+  border-radius: 9999px;
+}
+
+.no-scrollbar {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
